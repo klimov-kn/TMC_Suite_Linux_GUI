@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Типы файлов TMC Suite (те же ассоциации, что у установщика Windows-версии 5.0).
+  У расширений .s и .t есть «чужие» типы (исходник на ассемблере, troff),
+  поэтому рядом с маской стоит подпись начала файла: по ней система отличает
+  файл TMC Suite от чужого с тем же расширением.
+-->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-tmc-task">
+    <comment>TMC Suite task file</comment>
+    <comment xml:lang="ru">Файл задания TMC Suite</comment>
+    <glob pattern="*.tpl"/>
+  </mime-type>
+  <mime-type type="application/x-tmc-smatrix">
+    <comment>TMC Suite S-matrix (TMCGROUT)</comment>
+    <comment xml:lang="ru">S-матрица TMC Suite (TMCGROUT)</comment>
+    <magic priority="60"><match type="string" offset="0" value="SMT\0"/></magic>
+    <magic priority="60"><match type="string" offset="0" value="#TMCGROUT"/></magic>
+    <glob pattern="*.s"/>
+    <glob pattern="*.soc"/>
+  </mime-type>
+  <mime-type type="application/x-tmc-signal">
+    <comment>TMC Suite signal (TMCROS)</comment>
+    <comment xml:lang="ru">Сигнал TMC Suite (TMCROS)</comment>
+    <magic priority="60"><match type="string" offset="0" value="#TMC_GraphicsOut"/></magic>
+    <magic priority="60"><match type="string" offset="0" value="#TMCGROTS"/></magic>
+    <glob pattern="*.t"/>
+    <glob pattern="*.tos"/>
+    <glob pattern="*.toc"/>
+  </mime-type>
+  <mime-type type="application/x-tmc-pattern">
+    <comment>TMC Suite radiation pattern (TMC_DN)</comment>
+    <comment xml:lang="ru">Диаграмма направленности TMC Suite (TMC_DN)</comment>
+    <glob pattern="*.dop"/>
+  </mime-type>
+  <mime-type type="application/x-tmc-field">
+    <comment>TMC Suite field (FieldView)</comment>
+    <comment xml:lang="ru">Поле TMC Suite (FieldView)</comment>
+    <magic priority="60"><match type="string" offset="0" value="#TMC_GraphicsOut"/></magic>
+    <magic priority="60"><match type="string" offset="0" value="#TMC_TopologyOut"/></magic>
+    <glob pattern="*.ex"/>
+    <glob pattern="*.ey"/>
+    <glob pattern="*.hz"/>
+    <glob pattern="*.em"/>
+    <glob pattern="*.tf"/>
+    <glob pattern="*.tt"/>
+    <glob pattern="*.amp"/>
+    <glob pattern="*.faz"/>
+    <glob pattern="*.frames"/>
+  </mime-type>
+  <!-- Необязательные (в Windows — отдельная галочка, по умолчанию выключена):
+       низкий вес маски — чужая программа для этих расширений остаётся главной. -->
+  <mime-type type="application/x-tmc-dn-data">
+    <comment>TMC_DN data</comment>
+    <comment xml:lang="ru">Данные ДН (TMC_DN)</comment>
+    <magic priority="40"><match type="string" offset="0" value="Frequence"/></magic>
+    <glob pattern="*.dat" weight="20"/>
+  </mime-type>
+  <mime-type type="application/x-tmc-touchstone">
+    <comment>Touchstone / table S-parameters</comment>
+    <comment xml:lang="ru">S-параметры Touchstone / таблица</comment>
+    <glob pattern="*.s2p" weight="20"/>
+    <glob pattern="*.s4p" weight="20"/>
+    <glob pattern="*.s6p" weight="20"/>
+    <glob pattern="*.s8p" weight="20"/>
+    <glob pattern="*.tab" weight="20"/>
+  </mime-type>
+</mime-info>
