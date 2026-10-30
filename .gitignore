@@ -1,29 +1,34 @@
-# Каталоги сборки
-build/
-build-*/
-dist/
-cmake-build-*/
+# ============================================================
+#  TMC Suite for Linux - .gitignore
+# ============================================================
 
-# Объектные файлы и библиотеки
+# --- Build output ---
+/build/obj/
+/build/*.log
+
+# --- Binaries: distributed via GitHub Releases, not committed ---
+/dist/*
+!/dist/README.md
 *.o
 *.a
 *.so
-*.so.*
+*.deb
+*.AppImage
 
-# Временные файлы расчёта
-*~$Prepr$~
-$$vr$$s.prc
-*.tos
-*.soc
-*.$op
-
-# Среды разработки
-.vscode/
-.idea/
-*.user
-*.autosave
-
-# Прочее
+# --- Python helpers ---
 __pycache__/
 *.pyc
-.DS_Store
+
+# --- Archives / temporary dumps ---
+*.zip
+*.7z
+*.tar.gz
+
+# --- Editor / OS junk ---
+.vscode/
+*.user
+*~
+*.bak
+*.orig
+*.tmp
+*.log
