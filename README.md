@@ -22,7 +22,7 @@ scattering matrices, radiation (directional) patterns, time-domain signals and e
 fields, and provides interactive viewers to explore the results.
 
 This repository is the **Linux edition with the graphical interface**: **7 programs** and
-**6 libraries**. Version 2.0 corresponds to the Windows edition 5.0: the same windows, menus and
+**6 libraries**. Version 2.1 corresponds to the Windows edition 5.1: the same windows, menus and
 toolbars, the same computational code. File formats are compatible: a task calculated on Windows
 opens here, and a result calculated here opens on Windows.
 
@@ -68,14 +68,14 @@ manual in Russian and English. Qt 6 and OpenCASCADE are inside.
 
 | File | Purpose |
 |---|---|
-| `tmc-suite_2.0.0_amd64.deb` | Installer for Ubuntu, Debian and other systems with `apt` |
-| `tmc-suite-2.0.0-linux-x86-64.tar.gz` | Archive: unpack and run, no installation |
-| `TMC_Suite-2.0.0-x86_64.AppImage` | One file for any distribution |
+| `tmc-suite_2.1.0_amd64.deb` | Installer for Ubuntu, Debian and other systems with `apt` |
+| `tmc-suite-2.1.0-linux-x86-64.tar.gz` | Archive: unpack and run, no installation |
+| `TMC_Suite-2.1.0-x86_64.AppImage` | One file for any distribution |
 
 **Installer:**
 
 ```sh
-sudo apt install ./tmc-suite_2.0.0_amd64.deb
+sudo apt install ./tmc-suite_2.1.0_amd64.deb
 ```
 
 The programs go to `/opt/tmc-suite`, with menu entries, icons, file types and commands
@@ -84,15 +84,15 @@ The programs go to `/opt/tmc-suite`, with menu entries, icons, file types and co
 **Archive:**
 
 ```sh
-tar -xzf tmc-suite-2.0.0-linux-x86-64.tar.gz
-tmc-suite-2.0.0/bin/planarrt_h
+tar -xzf tmc-suite-2.1.0-linux-x86-64.tar.gz
+tmc-suite-2.1.0/bin/planarrt_h
 ```
 
 **AppImage:**
 
 ```sh
-chmod +x TMC_Suite-2.0.0-x86_64.AppImage
-./TMC_Suite-2.0.0-x86_64.AppImage fieldview field.ex
+chmod +x TMC_Suite-2.1.0-x86_64.AppImage
+./TMC_Suite-2.1.0-x86_64.AppImage fieldview field.ex
 ```
 
 Without an argument it opens PlanarRT_H; `--help` lists the programs. Step by step:
@@ -147,7 +147,7 @@ The numbers do not change: the card gives the same results as the processor, bit
 Tasks with field output are sped up less: the whole grid is copied from the card.
 
 The match with the processor on Linux was checked on 45 tasks through pocl, an OpenCL implementation
-on the processor. Version 2.0.0 has not been run on a real video card under Linux yet.
+on the processor. No version has been run on a real video card under Linux yet.
 More: [video card on Linux](https://www.tamic.ru/docs/platforms/linux-gui.html#gpu),
 [manual chapter](https://www.tamic.ru/docs/user-manual/gpu.html).
 
@@ -156,6 +156,23 @@ More: [video card on Linux](https://www.tamic.ru/docs/platforms/linux-gui.html#g
 The kernels read `.tpl` task files. The language is described on the website:
 [`.tpl` language guide](https://www.tamic.ru/docs/user-manual/tpl-guide.html). TPL Designer writes the same
 files without manual typing.
+
+## What's new in 2.1
+
+- **Kits from videos** in the TPL Designer sample library: 15 sets of ready tasks (waveguide components, horns, filters,
+  an anechoic chamber, ground-penetrating radar, RCS, a tokamak, a rocket plume, a hypersonic vehicle in plasma). Each
+  kit has a datasheet with results, pictures and the `run_all.sh` script that computes the whole set.
+- **TPL Designer:** own signal envelope `Amp(t, f)`, an “ε by frequency” table, the wave type of a passive port.
+- **Multi-frequency S-matrix** is corrected for ports in a dielectric and in plasma as well, not only in a vacuum.
+- **Touching and overlapping `MAGNETIC` walls** are computed as one wall. **Recompute the tasks with several
+  touching walls**: their phase was wrong.
+- **Windows paths in tasks** work: `#include inc\def.h`, signal files, ε tables and result names with a backslash, folder
+  names in any letter case.
+- **Closing a kernel window** after a calculation could rarely crash the program; fixed.
+
+![Kits from videos in TPL Designer](.github/images/tpl_designer_kits_en.png)
+
+The same code as in the Windows edition 5.1. Full list: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What's new in 2.0
 
@@ -236,7 +253,7 @@ C++ · Qt 6 · Linux (x86-64)
 направленности, сигналы во времени и электромагнитные поля, а вьюверы показывают результаты.
 
 Этот репозиторий — **версия для Linux с графическим интерфейсом**: **7 программ** и **6 библиотек**.
-Версия 2.0 соответствует Windows-версии 5.0: те же окна, меню и панели, тот же расчётный код. Форматы
+Версия 2.1 соответствует Windows-версии 5.1: те же окна, меню и панели, тот же расчётный код. Форматы
 файлов совместимы: задание, посчитанное на Windows, открывается здесь, а результат, посчитанный здесь,
 открывается на Windows.
 
@@ -282,14 +299,14 @@ C++ · Qt 6 · Linux (x86-64)
 
 | Файл | Для чего |
 |---|---|
-| `tmc-suite_2.0.0_amd64.deb` | Установщик для Ubuntu, Debian и других систем с `apt` |
-| `tmc-suite-2.0.0-linux-x86-64.tar.gz` | Архив: распаковать и запускать, без установки |
-| `TMC_Suite-2.0.0-x86_64.AppImage` | Один файл для любого дистрибутива |
+| `tmc-suite_2.1.0_amd64.deb` | Установщик для Ubuntu, Debian и других систем с `apt` |
+| `tmc-suite-2.1.0-linux-x86-64.tar.gz` | Архив: распаковать и запускать, без установки |
+| `TMC_Suite-2.1.0-x86_64.AppImage` | Один файл для любого дистрибутива |
 
 **Установщик:**
 
 ```sh
-sudo apt install ./tmc-suite_2.0.0_amd64.deb
+sudo apt install ./tmc-suite_2.1.0_amd64.deb
 ```
 
 Программы ставятся в `/opt/tmc-suite`, появляются пункты меню, значки, типы файлов и команды
@@ -298,15 +315,15 @@ sudo apt install ./tmc-suite_2.0.0_amd64.deb
 **Архив:**
 
 ```sh
-tar -xzf tmc-suite-2.0.0-linux-x86-64.tar.gz
-tmc-suite-2.0.0/bin/planarrt_h
+tar -xzf tmc-suite-2.1.0-linux-x86-64.tar.gz
+tmc-suite-2.1.0/bin/planarrt_h
 ```
 
 **AppImage:**
 
 ```sh
-chmod +x TMC_Suite-2.0.0-x86_64.AppImage
-./TMC_Suite-2.0.0-x86_64.AppImage fieldview поле.ex
+chmod +x TMC_Suite-2.1.0-x86_64.AppImage
+./TMC_Suite-2.1.0-x86_64.AppImage fieldview поле.ex
 ```
 
 Без довода открывается PlanarRT_H, ключ `--help` показывает список программ. Подробно:
@@ -361,7 +378,7 @@ echo $?
 Задания с выводом поля ускоряются меньше: всю сетку приходится копировать с карты.
 
 Совпадение с процессором на Linux проверено на 45 заданиях через pocl — реализацию OpenCL на
-процессоре. На настоящей видеокарте под Linux версия 2.0.0 пока не запускалась.
+процессоре. На настоящей видеокарте под Linux пакет пока не запускался.
 Подробнее: [видеокарта на Linux](https://www.tamic.ru/docs/platforms/linux-gui.html#gpu),
 [глава руководства](https://www.tamic.ru/docs/user-manual/gpu.html).
 
@@ -370,6 +387,23 @@ echo $?
 Ядра читают файлы заданий `.tpl`. Язык описан на сайте:
 [руководство по языку `.tpl`](https://www.tamic.ru/docs/user-manual/tpl-guide.html). TPL Designer пишет те же
 файлы без ручного набора.
+
+## Что нового в версии 2.1
+
+- **«Комплекты из роликов»** в библиотеке TPL Designer: 15 наборов готовых заданий (волноводные узлы, рупоры, фильтры,
+  безэховая камера, георадар, ЭПР, токамак, факел ракетного двигателя, гиперзвуковой аппарат в плазме). У каждого —
+  паспорт с результатами, картинки и сценарий `run_all.sh`, который считает весь набор.
+- **TPL Designer:** своя огибающая сигнала `Amp(t, f)`, таблица «ε по частотам», тип волны у пассивного входа.
+- **Многочастотная S-матрица** исправляется и для портов в диэлектрике и плазме, а не только в вакууме.
+- **Соприкасающиеся и перекрывающиеся стенки `MAGNETIC`** считаются как одна стенка. **Задания с несколькими
+  соприкасающимися стенками нужно пересчитать**: фаза в них была неверна.
+- **Пути Windows в заданиях** работают: `#include inc\def.h`, файлы сигнала, таблицы ε и имена результатов с обратной
+  косой чертой, имена папок в любом регистре.
+- **Закрытие окна ядра** после расчёта изредка роняло программу; исправлено.
+
+![Комплекты из роликов в TPL Designer](.github/images/tpl_designer_kits_ru.png)
+
+Код тот же, что в Windows-версии 5.1. Полный список — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Что нового в версии 2.0
 

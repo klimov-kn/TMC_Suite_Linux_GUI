@@ -6,7 +6,7 @@
 # Переменные:
 #   QT            каталог Qt (по умолчанию ~/Qt/6.11.1/gcc_64)
 #   TMC_DATA      данные поставки (по умолчанию dist/data): samples/, models/,
-#                 TMC_Suite_2.0_User_Manual.pdf, TMC_Suite_2.0_Руководство_пользователя.pdf,
+#                 TMC_Suite_2.1_User_Manual.pdf, TMC_Suite_2.1_Руководство_пользователя.pdf,
 #                 TPL-Designer-rukovodstvo.pdf
 #   APPIMAGETOOL  appimagetool (по умолчанию ~/appimg/appimagetool.AppImage)
 #

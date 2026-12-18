@@ -9,7 +9,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(TMC_Suite_Linux_GUI
-        VERSION 2.0.0
+        VERSION 2.1.0
         DESCRIPTION "TMC Suite для Linux с графическим интерфейсом (Qt 6)"
         LANGUAGES CXX)
 

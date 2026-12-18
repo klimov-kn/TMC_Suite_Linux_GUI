@@ -11,7 +11,7 @@ dist/
 ├── linux-x86-64/
 │   ├── bin/    planarrt_h, planarrt_x, tmcgrout, tmcros, tmc_dn, fieldview, TplDesigner, gen_lr2
 │   └── lib/    библиотеки пакета
-├── tmc-suite_2.0.0_amd64.deb                установщик (собирает installer/package_linux.sh)
-├── tmc-suite-2.0.0-linux-x86-64.tar.gz      архив
-└── TMC_Suite-2.0.0-x86_64.AppImage          образ
+├── tmc-suite_2.1.0_amd64.deb                установщик (собирает installer/package_linux.sh)
+├── tmc-suite-2.1.0-linux-x86-64.tar.gz      архив
+└── TMC_Suite-2.1.0-x86_64.AppImage          образ
 ```
