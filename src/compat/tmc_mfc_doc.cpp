@@ -41,7 +41,7 @@ std::string g_appName = "TMC_Suite";
 
 /// @brief Возвращает путь к файлу настроек программы, при необходимости создаёт каталог.
 ///
-/// Linux: `~/.config/TMC_Suite/<программа>.conf`.
+/// Linux: `$XDG_CONFIG_HOME/TMC_Suite/<программа>.conf`, по умолчанию `~/.config/TMC_Suite/…`.
 /// @return Путь к файлу (сам файл может не существовать).
 std::string configPath()
 {
@@ -49,7 +49,9 @@ std::string configPath()
     std::string base = home ? home : ".";
     // Каталоги создаём по одному: на свежей системе ~/.config может ещё не быть,
     // а mkdir создаёт только последний уровень.
-    const std::string config = base + "/.config";
+    // Другую папку настроек задаёт XDG_CONFIG_HOME — по ней же ищет свои файлы Qt.
+    const char* xdg = std::getenv("XDG_CONFIG_HOME");
+    const std::string config = xdg && xdg[0] == '/' ? std::string(xdg) : base + "/.config";
     ::mkdir(config.c_str(), 0755);
     const std::string dir = config + "/TMC_Suite";
     ::mkdir(dir.c_str(), 0755);
@@ -236,7 +238,8 @@ HANDLE CreateFile(const char* fileName, DWORD /*access*/, DWORD /*shareMode*/,
     struct stat st;
     if (fileName && ::stat(fileName, &st) == 0) {
         unsigned long long t =
-            static_cast<unsigned long long>(st.st_mtime) * 10000000ULL + EPOCH_DIFF_100NS;
+            static_cast<unsigned long long>(st.st_mtime) * 10000000ULL + EPOCH_DIFF_100NS
+            + static_cast<unsigned long long>(st.st_mtim.tv_nsec) / 100;     // доли секунды: ядро может дописать файл в ту же секунду
         h->write.dwLowDateTime  = static_cast<DWORD>(t & 0xffffffffULL);
         h->write.dwHighDateTime = static_cast<DWORD>(t >> 32);
         h->valid = true;

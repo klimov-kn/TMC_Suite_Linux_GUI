@@ -15,6 +15,7 @@
 /// открытие задания, цикл событий, код возврата 0/1/2/3.
 /// @see https://www.tamic.ru/docs/code/kernel-shell.html#startup
 #include "tmccompute.h"
+#include "programtext.h"
 #include <QFileInfo>
 #include <QApplication>
 
@@ -36,6 +37,10 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 
+#include "kernellink.h"
+#include "viewerpath.h"
+#include <QTimer>
+
 // Программы просмотра по умолчанию — программы пакета, как их прописывал
 // установщик MFC-версии (installer/TMC_Suite.iss: ExternViewerName -> TMCROS,
 // ExternFieldViewerName -> FieldView, ExternSmatrixViewerName -> TMCGROUT,
@@ -44,9 +49,9 @@
 // склеивает папку задания с именем без разделителя («…\taskTMCGROUT.EXE»), и
 // кнопки просмотра не открывают ничего (L-3, Т-18; так же сделано в Linux-версии).
 //
-// Запись не трогается, если в ней указана существующая программа (человек выбрал
-// свою в Config -> Viewer). Заменяются пустые, «winword.exe»/«notepad.exe» и пути
-// к несуществующим файлам. Имена ключей — из PlanRT_HDoc.h (раздел
+// Запись не трогается, если в ней указана существующая чужая программа (человек выбрал
+// свою в Config -> Viewer). Заменяются пустые, «winword.exe»/«notepad.exe», пути
+// к несуществующим файлам и та же программа пакета из другой папки (viewerpath.h). Имена ключей — из PlanRT_HDoc.h (раздел
 // PLANRT_H_RAZDEL_INI общий для H и X).
 /// @brief Записывает в настройки программы пакета вместо негодных значений просмотрщиков и редактора.
 ///
@@ -68,19 +73,9 @@ static void seedViewerDefaults()
     const QString dir = QCoreApplication::applicationDirPath();
     for (const auto &v : kViewers) {
         const CString stored = AfxGetApp()->GetProfileString(section, v.key, "");
-        const QString value = QString::fromLocal8Bit(static_cast<const char *>(stored));
-        const QString base = QFileInfo(value).fileName().toLower();
-        bool usable = !value.isEmpty() && base != QLatin1String("winword.exe")
-                      && base != QLatin1String("notepad.exe");
-        if (usable) {
-            if (value.contains(QLatin1Char('/')))
-                usable = QFileInfo(value).isExecutable() && QFileInfo(value).isFile();
-            else
-                usable = !QStandardPaths::findExecutable(value).isEmpty()
-                         || QFileInfo(dir + QLatin1Char('/') + value).isExecutable();
-        }
-        const QString program = dir + QLatin1Char('/') + QLatin1String(v.program);
-        if (!usable && QFileInfo(program).isExecutable())
+        const QString value = tmcui::fromProgram(stored);
+        const QString program = packageViewer(value, dir, QLatin1String(v.program));
+        if (!program.isEmpty())
             AfxGetApp()->WriteProfileString(section, v.key, program.toLocal8Bit().constData());
     }
 }
@@ -103,13 +98,20 @@ int main(int argc, char *argv[])
 
     theme::setProgram(QString::fromLatin1(TmcPlanRtApp().appName).toLower());   // planarrt_h / planarrt_x
     theme::apply();
-    seedViewerDefaults();
 
     // Ключи режима разбираются так же, как в Windows-версии: тем же кодом и по
     // всей командной строке целиком (в MFC это было theApp.m_lpCmdLine).
     QStringList tail = QApplication::arguments();
     if (!tail.isEmpty())
         tail.removeFirst();
+    // `--run` (21.12.2026): открыть задание и сразу считать, окно не закрывать — так ядро
+    // запускает кнопка «Рассчитать в ядре» TPL Designer. Ключ разбирается здесь, а не в
+    // Set_CommandLine_Flags: расчётный код его не знает и знать не должен.
+    const bool runOnOpen = tail.removeAll(QString::fromLatin1(kernellink::kRunOption)) > 0;
+    int onlyStep = 0;
+    for (int i = int(tail.size()) - 1; i >= 0; --i)
+        if (tail[i].startsWith(QLatin1String(kernellink::kStepOption)))
+            onlyStep = tail.takeAt(i).mid(int(qstrlen(kernellink::kStepOption))).toInt();
     // Расчёт на видеокарте по настройке «Config -> Compute (GPU)»: ставит или
     // снимает TMC_GPU до первого расчёта (ключи /GPU и /CPU главнее настройки).
     tmcApplyComputeSettings(tail);
@@ -124,6 +126,8 @@ int main(int argc, char *argv[])
     QByteArray cmdLine = quoted.join(QLatin1Char(' ')).toLocal8Bit();
     cmdLine.append('\0');
     Set_CommandLine_Flags(cmdLine.data());
+    if (!IsAutoRun())   // пакетному расчёту просмотрщики не нужны, и настройки человека он не меняет
+        seedViewerDefaults();
 
     MainWindow window;
     window.show();
@@ -166,8 +170,13 @@ int main(int argc, char *argv[])
         }
         ConsolePrint("File: %s", taskFile.toLocal8Bit().constData());
     }
-    if (!taskFile.isEmpty())
+    if (!taskFile.isEmpty()) {
         window.openDocument(taskFile);
+        if (onlyStep > 0 && !IsAutoRun())
+            QTimer::singleShot(0, &window, [&window, onlyStep] { window.runStepWithFields(onlyStep); });
+        else if (runOnOpen && !IsAutoRun())
+            QTimer::singleShot(0, &window, [&window] { window.runActiveDocument(); });
+    }
 
     // Код завершения — как у MFC-версии (ExitInstance): 0 — всё посчитано,
     // 1 — ошибка задания, 2 — ошибка расчёта, 3 — остановлено.
