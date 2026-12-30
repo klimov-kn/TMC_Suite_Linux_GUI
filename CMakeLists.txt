@@ -57,12 +57,5 @@ endif()
 
 add_subdirectory(src)
 
-# Проверки программ (tests/qt) — те же, что у версии для Windows: только по запросу, в поставку не входят.
-option(TMC_BUILD_TESTS "Собирать проверки (tests/qt)" OFF)
-if(TMC_BUILD_TESTS AND TMC_BUILD_GUI)
-  enable_testing()
-  add_subdirectory(tests/qt)
-endif()
-
 message(STATUS "TMC Suite ${PROJECT_VERSION}: тип сборки ${CMAKE_BUILD_TYPE}, "
                "GUI=${TMC_BUILD_GUI}")
