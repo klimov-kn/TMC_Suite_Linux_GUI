@@ -22,7 +22,7 @@ scattering matrices, radiation (directional) patterns, time-domain signals and e
 fields, and provides interactive viewers to explore the results.
 
 This repository is the **Linux edition with the graphical interface**: **7 programs** and
-**6 libraries**. Version 2.1 corresponds to the Windows edition 5.1: the same windows, menus and
+**6 libraries**. Version 2.2 corresponds to the Windows edition 5.2: the same windows, menus and
 toolbars, the same computational code. File formats are compatible: a task calculated on Windows
 opens here, and a result calculated here opens on Windows.
 
@@ -68,14 +68,14 @@ manual in Russian and English. Qt 6 and OpenCASCADE are inside.
 
 | File | Purpose |
 |---|---|
-| `tmc-suite_2.1.0_amd64.deb` | Installer for Ubuntu, Debian and other systems with `apt` |
-| `tmc-suite-2.1.0-linux-x86-64.tar.gz` | Archive: unpack and run, no installation |
-| `TMC_Suite-2.1.0-x86_64.AppImage` | One file for any distribution |
+| `tmc-suite_2.2.0_amd64.deb` | Installer for Ubuntu, Debian and other systems with `apt` |
+| `tmc-suite-2.2.0-linux-x86-64.tar.gz` | Archive: unpack and run, no installation |
+| `TMC_Suite-2.2.0-x86_64.AppImage` | One file for any distribution |
 
 **Installer:**
 
 ```sh
-sudo apt install ./tmc-suite_2.1.0_amd64.deb
+sudo apt install ./tmc-suite_2.2.0_amd64.deb
 ```
 
 The programs go to `/opt/tmc-suite`, with menu entries, icons, file types and commands
@@ -84,15 +84,15 @@ The programs go to `/opt/tmc-suite`, with menu entries, icons, file types and co
 **Archive:**
 
 ```sh
-tar -xzf tmc-suite-2.1.0-linux-x86-64.tar.gz
-tmc-suite-2.1.0/bin/planarrt_h
+tar -xzf tmc-suite-2.2.0-linux-x86-64.tar.gz
+tmc-suite-2.2.0/bin/planarrt_h
 ```
 
 **AppImage:**
 
 ```sh
-chmod +x TMC_Suite-2.1.0-x86_64.AppImage
-./TMC_Suite-2.1.0-x86_64.AppImage fieldview field.ex
+chmod +x TMC_Suite-2.2.0-x86_64.AppImage
+./TMC_Suite-2.2.0-x86_64.AppImage fieldview field.ex
 ```
 
 Without an argument it opens PlanarRT_H; `--help` lists the programs. Step by step:
@@ -156,6 +156,20 @@ More: [video card on Linux](https://www.tamic.ru/docs/platforms/linux-gui.html#g
 The kernels read `.tpl` task files. The language is described on the website:
 [`.tpl` language guide](https://www.tamic.ru/docs/user-manual/tpl-guide.html). TPL Designer writes the same
 files without manual typing.
+
+## What's new in 2.2
+
+- **Port for a set of frequencies** (multiplexer, scheme by K. N. Klimov). A set of tones from a `.sig` file is computed in one run, and the port
+  is matched at every tone. It turns on by itself; pulses and single-frequency tasks are computed as before.
+- **Ideal absorber** `ABSORBER_IDEAL`: no reflection at any angle of incidence (below 0.1 % up to 80° with 8 grid steps).
+- **Field sensors**: the `SENSOR` line writes the field at a point, on a line or on an arc.
+- **Errors in a task** are reported all at once, with the file, the line and advice.
+- **Light theme** in all programs, files can be dropped on any window.
+- **Viewers**: Smith chart and matching, Z/Y/ABCD, reflectometry, spectra and resonances, polar patterns, RCS; probes, line profile, difference of
+  two runs and maximum maps in FieldView.
+- **TPL Designer**: “Run in kernel”, sensors in the drawing, “Absorber at the edges”, H ↔ X conversion of a waveguide.
+
+The same code as in the Windows edition 5.2. Full list: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What's new in 2.1
 
@@ -253,7 +267,7 @@ C++ · Qt 6 · Linux (x86-64)
 направленности, сигналы во времени и электромагнитные поля, а вьюверы показывают результаты.
 
 Этот репозиторий — **версия для Linux с графическим интерфейсом**: **7 программ** и **6 библиотек**.
-Версия 2.1 соответствует Windows-версии 5.1: те же окна, меню и панели, тот же расчётный код. Форматы
+Версия 2.2 соответствует Windows-версии 5.2: те же окна, меню и панели, тот же расчётный код. Форматы
 файлов совместимы: задание, посчитанное на Windows, открывается здесь, а результат, посчитанный здесь,
 открывается на Windows.
 
@@ -299,14 +313,14 @@ C++ · Qt 6 · Linux (x86-64)
 
 | Файл | Для чего |
 |---|---|
-| `tmc-suite_2.1.0_amd64.deb` | Установщик для Ubuntu, Debian и других систем с `apt` |
-| `tmc-suite-2.1.0-linux-x86-64.tar.gz` | Архив: распаковать и запускать, без установки |
-| `TMC_Suite-2.1.0-x86_64.AppImage` | Один файл для любого дистрибутива |
+| `tmc-suite_2.2.0_amd64.deb` | Установщик для Ubuntu, Debian и других систем с `apt` |
+| `tmc-suite-2.2.0-linux-x86-64.tar.gz` | Архив: распаковать и запускать, без установки |
+| `TMC_Suite-2.2.0-x86_64.AppImage` | Один файл для любого дистрибутива |
 
 **Установщик:**
 
 ```sh
-sudo apt install ./tmc-suite_2.1.0_amd64.deb
+sudo apt install ./tmc-suite_2.2.0_amd64.deb
 ```
 
 Программы ставятся в `/opt/tmc-suite`, появляются пункты меню, значки, типы файлов и команды
@@ -315,15 +329,15 @@ sudo apt install ./tmc-suite_2.1.0_amd64.deb
 **Архив:**
 
 ```sh
-tar -xzf tmc-suite-2.1.0-linux-x86-64.tar.gz
-tmc-suite-2.1.0/bin/planarrt_h
+tar -xzf tmc-suite-2.2.0-linux-x86-64.tar.gz
+tmc-suite-2.2.0/bin/planarrt_h
 ```
 
 **AppImage:**
 
 ```sh
-chmod +x TMC_Suite-2.1.0-x86_64.AppImage
-./TMC_Suite-2.1.0-x86_64.AppImage fieldview поле.ex
+chmod +x TMC_Suite-2.2.0-x86_64.AppImage
+./TMC_Suite-2.2.0-x86_64.AppImage fieldview поле.ex
 ```
 
 Без довода открывается PlanarRT_H, ключ `--help` показывает список программ. Подробно:
@@ -387,6 +401,20 @@ echo $?
 Ядра читают файлы заданий `.tpl`. Язык описан на сайте:
 [руководство по языку `.tpl`](https://www.tamic.ru/docs/user-manual/tpl-guide.html). TPL Designer пишет те же
 файлы без ручного набора.
+
+## Что нового в версии 2.2
+
+- **Порт для набора частот** (мультиплексор, схема К. Н. Климова). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
+  на каждом тоне. Включается сам; импульсы и одночастотные задания считаются как раньше.
+- **Идеальный поглотитель** `ABSORBER_IDEAL`: не отражает под любым углом (меньше 0,1 % до 80° при 8 шагах сетки).
+- **Датчики поля**: строка `SENSOR` записывает поле в точке, на линии или на дуге.
+- **Ошибки в задании** сообщаются все сразу, с файлом, строкой и советом.
+- **Светлое оформление** во всех программах, файл можно бросить в любое окно.
+- **Вьюверы**: диаграмма Смита и согласование, Z/Y/ABCD, рефлектограмма, спектры и резонансы, полярные диаграммы, ЭПР; в FieldView — значения в
+  точке, профиль, разность двух расчётов, карта максимумов.
+- **TPL Designer**: «Рассчитать в ядре», датчики на чертеже, «Поглотитель по краям», перевод волновода между H и X.
+
+Код тот же, что в версии для Windows 5.2. Полный список — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Что нового в версии 2.1
 

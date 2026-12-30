@@ -9,7 +9,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(TMC_Suite_Linux_GUI
-        VERSION 2.1.0
+        VERSION 2.2.0
         DESCRIPTION "TMC Suite для Linux с графическим интерфейсом (Qt 6)"
         LANGUAGES CXX)
 
@@ -56,6 +56,13 @@ if(TMC_BUILD_GUI)
 endif()
 
 add_subdirectory(src)
+
+# Проверки программ (tests/qt) — те же, что у версии для Windows: только по запросу, в поставку не входят.
+option(TMC_BUILD_TESTS "Собирать проверки (tests/qt)" OFF)
+if(TMC_BUILD_TESTS AND TMC_BUILD_GUI)
+  enable_testing()
+  add_subdirectory(tests/qt)
+endif()
 
 message(STATUS "TMC Suite ${PROJECT_VERSION}: тип сборки ${CMAKE_BUILD_TYPE}, "
                "GUI=${TMC_BUILD_GUI}")
