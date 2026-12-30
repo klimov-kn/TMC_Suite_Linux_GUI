@@ -16,7 +16,7 @@ C++ · Qt 6 · Linux (x86-64)
 
 ## Overview
 
-**TMC Suite** is an authorial scientific software package by **K. N. Klimov** for electrodynamic
+**TMC Suite** is a scientific software package for electrodynamic
 computation and visualization of planar structures (H-polarization and X-mode). It computes
 scattering matrices, radiation (directional) patterns, time-domain signals and electromagnetic
 fields, and provides interactive viewers to explore the results.
@@ -159,7 +159,7 @@ files without manual typing.
 
 ## What's new in 2.2
 
-- **Port for a set of frequencies** (multiplexer, scheme by K. N. Klimov). A set of tones from a `.sig` file is computed in one run, and the port
+- **Port for a set of frequencies** (multiplexer). A set of tones from a `.sig` file is computed in one run, and the port
   is matched at every tone. It turns on by itself; pulses and single-frequency tasks are computed as before.
 - **Ideal absorber** `ABSORBER_IDEAL`: no reflection at any angle of incidence (below 0.1 % up to 80° with 8 grid steps).
 - **Field sensors**: the `SENSOR` line writes the field at a point, on a line or on an arc.
@@ -233,9 +233,8 @@ This edition: [Linux with the graphical interface](https://www.tamic.ru/docs/pla
 
 Defects and questions: [Issues](../../issues).
 
-## Author & links
+## Links
 
-- **Author:** K. N. Klimov
 - **Website:** [www.tamic.ru](https://www.tamic.ru)
 
 ## License
@@ -262,7 +261,7 @@ C++ · Qt 6 · Linux (x86-64)
 
 ## О проекте
 
-**TMC Suite** — авторский научный пакет **К. Н. Климова** для электродинамического расчёта и
+**TMC Suite** — научный пакет для электродинамического расчёта и
 визуализации планарных структур (H-поляризация и X-мода). Пакет считает матрицы рассеяния, диаграммы
 направленности, сигналы во времени и электромагнитные поля, а вьюверы показывают результаты.
 
@@ -404,7 +403,7 @@ echo $?
 
 ## Что нового в версии 2.2
 
-- **Порт для набора частот** (мультиплексор, схема К. Н. Климова). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
+- **Порт для набора частот** (мультиплексор). Набор тонов из файла `.sig` считается за один прогон, и порт согласован
   на каждом тоне. Включается сам; импульсы и одночастотные задания считаются как раньше.
 - **Идеальный поглотитель** `ABSORBER_IDEAL`: не отражает под любым углом (меньше 0,1 % до 80° при 8 шагах сетки).
 - **Датчики поля**: строка `SENSOR` записывает поле в точке, на линии или на дуге.
@@ -477,9 +476,8 @@ Qt 6.11 ставится в `~/Qt` с [qt.io](https://www.qt.io/download-open-so
 
 Дефекты и вопросы: [Issues](../../issues).
 
-## Автор и ссылки
+## Ссылки
 
-- **Автор:** К. Н. Климов
 - **Сайт:** [www.tamic.ru](https://www.tamic.ru)
 
 ## Лицензия
